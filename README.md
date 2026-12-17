@@ -4,7 +4,7 @@
 
 **[View the ME 4305 project page](PASTE_PROJECT_PAGE_URL_HERE)**
 
-This project programs a two-wheel Romi to navigate a taped course autonomously. It follows lines, changes lanes, uses bumpers to find a wall, completes a clockwise lap, and reverses into the finish. The project page documents a completed full-course run and shows three demonstrations.
+This project programs a two-wheel Romi to navigate a printed course autonomously. It follows lines, changes lanes, uses bumpers to find a wall, completes a clockwise lap, and reverses into the finish. The project page documents a completed full-course run and shows three demonstrations.
 
 ## Main Files
 
