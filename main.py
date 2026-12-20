@@ -53,7 +53,6 @@ FINISH_PIVOT = -atan2(FINISH_DY, FINISH_DX) * 180 / pi
 FINISH_DISTANCE = sqrt(FINISH_DX ** 2 + FINISH_DY ** 2)
 
 # Absolute headings in degrees: start direction = 0, left positive, right negative.
-# First wall approach estimated from the map. Adjust using the logged heading.
 FIRST_WALL_APPROACH_DEG = -90
 ROUTE_AFTER_LANE_CHANGE = (
     ("follow_to_heading", -65),

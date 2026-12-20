@@ -4,9 +4,7 @@ from time import ticks_ms, ticks_diff
 # END EDIT: The line task logs elapsed MCU time rather than PC arrival time.
 
 class LineSense:
-    # START EDIT: Match main's right/left measurement order and accept its sample setting.
     def __init__(self, adc1, adc2, adc3, adc4, adc5, adc6, adc7, adc8, adc9, adc10, adc11, adc12, adc13, setpoint_r, setpoint_l, measurement_r, measurement_l, samples=100):
-        # END EDIT: Calibration and later readings receive the same sample count.
         self.setpoint_l = setpoint_l
         self.setpoint_r = setpoint_r
         self.measurement_l = measurement_l
@@ -28,9 +26,7 @@ class LineSense:
 
         self.channels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
         self.min_span = 10
-        # START EDIT: Use the hardcoded acquisition setting from main.
         self.samples = samples
-        # END EDIT: Changing this setting also changes startup calibration captures.
         self.calibration_file = "line_calibration.json"
 
         try:
@@ -100,7 +96,6 @@ class LineSense:
             return None
         return numerator / denominator
 
-    # START EDIT: Gate steering with the shared flag and log one centroid per update.
     def line_follow(self, line_run, base_speed, kP_line, data_list, line_start, max_speed):
         while True:
                 if line_run[0]:
@@ -108,7 +103,6 @@ class LineSense:
                     readings, centroid = self.sense()
                     time_s = ticks_diff(ticks_ms(), line_start[0]) / 1000
 
-                    # NaN marks an undefined centroid and leaves a gap in numeric plots.
                     if centroid is None:
                         data_list.append(time_s)
                         data_list.append(float("nan"))
@@ -126,56 +120,3 @@ class LineSense:
                         self.setpoint_l[0] = speed - delta
 
                 yield
-    # END EDIT: Invalid centroids retain the last requests; idle runs perform no acquisition.
-
-    """def sense(self):
-        return self.normalize()
-
-    def normalize(self):
-        q_list = []
-        weight_list = []
-        readings = [self.adc1.read(), self.adc2.read(), self.adc3.read(), self.adc4.read(), self.adc5.read(), self.adc6.read(), self.adc7.read(), self.adc8.read(), self.adc9.read(), self.adc10.read(), self.adc11.read(), self.adc12.read(), self.adc13.read()]
-        q_list.append(readings[0] - self.black_averages[0] / self.white_averages[0] - self.black_averages[0])
-        q_list.append(readings[1] - self.black_averages[1] / self.white_averages[1] - self.black_averages[1])
-        q_list.append(readings[2] - self.black_averages[2] / self.white_averages[2] - self.black_averages[2])
-        q_list.append(readings[3] - self.black_averages[3] / self.white_averages[3] - self.black_averages[3])
-        q_list.append(readings[4] - self.black_averages[4] / self.white_averages[4] - self.black_averages[4])
-        q_list.append(readings[5] - self.black_averages[5] / self.white_averages[5] - self.black_averages[5])
-        q_list.append(readings[6] - self.black_averages[6] / self.white_averages[6] - self.black_averages[6])
-        q_list.append(readings[7] - self.black_averages[7] / self.white_averages[7] - self.black_averages[7])
-        q_list.append(readings[8] - self.black_averages[8] / self.white_averages[8] - self.black_averages[8])
-        q_list.append(readings[9] - self.black_averages[9] / self.white_averages[9] - self.black_averages[9])
-        q_list.append(readings[10] - self.black_averages[10] / self.white_averages[10] - self.black_averages[10])
-        q_list.append(readings[11] - self.black_averages[11] / self.white_averages[11] - self.black_averages[11])
-        q_list.append(readings[12] - self.black_averages[12] / self.white_averages[12] - self.black_averages[12])
-
-        for i in range(len(q_list)):
-            weight_list.append(self.clip(q_list[i]))
-
-        centroid = self.centroid(weight_list)
-
-        return readings, centroid
-
-    def clip(self, q):
-        if q > 0:
-            max = q
-        else:
-            max = 0
-        if max < 1:
-            min = max
-        else:
-            min = 1
-        return min
-
-    def centroid(self, weight_list):
-        numerator = 0
-        denominator = 0
-        y = [-24, -20, -16, -12, -8, -4, 0, 4, 8, 12, 16, 20, 24]
-        for i in range(len(weight_list)):
-            numerator += weight_list[i] * y[i]
-            denominator += weight_list[i]
-        if denominator == 0:
-            print("zero denominator")
-            pass
-        else:
-            return numerator / denominator"""

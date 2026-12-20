@@ -7,9 +7,7 @@ from array import array
 
 
 class TaskMotor:
-    # START EDIT: Receive the shared flag that selects continuous line following.
     def __init__(self, encoder, motor, duty, data_list, run_list, motor_index, kP, setpoint, motor_period_ms, measurement, line_run, line_start, duration_s):
-        # END EDIT: main passes the same flag to both motor tasks and TaskUser.
         #self.voltageList = list(voltagelist)
         self.duty = duty
         self.data_list = data_list
@@ -21,12 +19,10 @@ class TaskMotor:
         self.kP = kP
         self.corrVoltage = 0
         self.measurement = measurement
-        # START EDIT: Keep the shared request and remember whether this motor was following.
         self.line_run = line_run
         self.line_start = line_start
         self.duration_s = duration_s
         self.line_active = False
-        # END EDIT: line_active lets this task stop its motor and acknowledge completion.
         #self.voltage = self.setpoint[0]/30*9
 
         self.encoder = encoder
@@ -189,7 +185,6 @@ class TaskMotor:
                 self.STATE = self.S0_INIT
                 yield
                 continue
-            # END EDIT: Each continuous update yields once and bypasses the finite test below.
 
             #print("motor")
             if self.run_list[self.motor_index] == True:
@@ -253,10 +248,7 @@ class TaskMotor:
                             self.obs_late_count = 0
                             self.obs_report_pending = False
 
-                        # State1 logs the current measurement and updates
-
-                        # State1 logs the current measurement and updates
-                        # self.v_measured for the existing controller.
+                        
                         voltage, time_s, position, velocity = self.State1()
 
                         self.corrVoltage = self.cL.update(
@@ -319,17 +311,6 @@ class TaskMotor:
                 
             yield
 
-"""elif self.STATE == self.S2_WAIT:
-                    # motor disabled for one second between voltages
-                    self.motor.set_effort(0)
-
-                    # reset encoder count 
-                    self.encoder.update()
-
-                    if self.wait_count > 0:
-                        self.wait_count -= 1
-                    else:
-                        self.STATE = self.S1_COLLECT"""
 
 
 class closedloop:

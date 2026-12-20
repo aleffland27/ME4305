@@ -187,7 +187,6 @@ def maze(imu, line_run, base_speed, shared_data, LS, line_gain, user_task,
                     if centroid is None:
                         stop_reason = "Undefined centroid at target handoff"
                     else:
-                        # Steer onto the tape on first sight; confirm it before advancing the route.
                         yaw_request = 0.0
                         delta = line_gain[0] * centroid
                         if target_since is None:
@@ -290,7 +289,7 @@ def follow_course(route, imu, sensors, bump, running, base, shared, gain, ui,
                 "of", len(weights), "all_black", int(broad))
         if action in ("follow_to_heading", "follow_to_end", "follow_to_cross", "follow_lap"):
             state = 3
-            drive_heading = None  # Tape determines direction through curves.
+            drive_heading = None  
             if return_line:
                 if seen and not broad and slalom_phase < len(SLALOM_HEADINGS):
                     direction, threshold = SLALOM_HEADINGS[slalom_phase]
@@ -299,7 +298,6 @@ def follow_course(route, imu, sensors, bump, running, base, shared, gain, ui,
                         slalom_phase += 1
                 speed = forward = FINAL_LINE_SPEED if slalom_phase == len(SLALOM_HEADINGS) else SLALOM_SPEED
             if action == "follow_lap":
-                # Enter heading west. Continuously accumulate clockwise rotation.
                 lap_entry = lap_entry and angle > -30 * pi / 180
                 lap_exit = lap_exit or angle <= -3 * pi / 2  # 270 degrees clockwise.
                 if lap_entry or lap_exit:

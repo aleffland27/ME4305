@@ -115,7 +115,7 @@ class BNO055:
         head, roll, pitch = self._read_reg(BNO055.reg.EUL_DATA_ALL)
         return (head / 16, roll / 16, pitch / 16)
 
-    # Romi-specific convenience methods
+    # Romi specific convenience methods
 
     def heading_rad(self):
         """Romi heading in radians; positive is a left turn."""
@@ -180,10 +180,8 @@ def maze(imu, line_run, base_speed, shared_data, LS, line_gain, user_task,
         if all_black:
             if all_black_since is None:
                 all_black_since = now
-                #print("All-black candidate normalized sensor values:", weights)
-            all_black_confirmed = (
-                ticks_diff(now, all_black_since) / 1000000 >= TARGET_CONFIRM_S
-            )
+                
+            all_black_confirmed = (ticks_diff(now, all_black_since) / 1000000 >= TARGET_CONFIRM_S)
         else:
             all_black_since = None
             all_black_confirmed = False
@@ -256,9 +254,6 @@ def maze(imu, line_run, base_speed, shared_data, LS, line_gain, user_task,
 
         ################ RIGHT TURN ####################
         elif state == 5:
-            # NEXT MAZE MOVEMENT GOES HERE
-            # The robot will hold its wheel commands at zero
-            # until this state is implemented.
             turn_angle = imu.relative_heading(turn_heading_start, heading)
 
             if turn_angle <= -pi / 2:
@@ -336,16 +331,7 @@ def maze(imu, line_run, base_speed, shared_data, LS, line_gain, user_task,
                             lost_since = None
                     else:
                         target_since = None
-                    """if cleared_original and line_seen and not all_black:
-                        #print("line spotted")
-                        if target_since is None:
-                            target_since = now
-
-                        if ticks_diff(now, target_since) / 1000000 >= TARGET_CONFIRM_S:
-                            state = 3
-                            lost_since = None
-                    else:
-                        target_since = None"""
+                    
                 if state == 3:
                     
                     centroid = LS.centroid(weights)
@@ -366,7 +352,6 @@ def maze(imu, line_run, base_speed, shared_data, LS, line_gain, user_task,
             line_run[0] = False
 
         elif state == 5:
-            # Temporary hold until state 5 is implemented
             shared_data.value[5][0] = 0.0
             shared_data.value[6][0] = 0.0
 

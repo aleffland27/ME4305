@@ -1,12 +1,3 @@
-# Lab 0x06: JSON storage used at startup, before the scheduler starts.
-# Motors remain disabled during calibration. Startup code handles file errors.
-# calibration is a dictionary with three lists or tuples of length 13:
-#   "channels": printed sensor numbers in driver order (not MCU pin names).
-#   "black": measured average ADC counts on black, in that same order.
-#   "white": measured average ADC counts on white, in that same order.
-# Store ADC counts (0-4095), not normalized weights. Convert ulab arrays to
-# ordinary lists with .tolist() before storing them. JSON loads arrays as lists.
-
 import json
 from time import sleep
 
